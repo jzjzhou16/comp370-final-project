@@ -74,31 +74,15 @@ All changes are for **Issue 1**. They make the broader searches work and let us 
 
 ---
 
-## How to run
+## Notes for whoever re-runs it
 
-```bash
-# 0. Save any annotation work first. The builder overwrites both TSVs and draws a new sample.
-cp data/processed/open_coding_200.tsv data/processed/open_coding_200_annotated_v1.tsv
-
-# 1. Test collection on one film first: it hasn't been run against the live API yet.
-#    You can stop after the first day (Ctrl+C) to see how long a day takes; finished days are saved.
-python scripts/collect_release_week.py --movie spider_man_brand_new_day
-
-# 2. Collect all three films (re-running resumes from saved days)
-python scripts/collect_release_week.py
-
-# 3. Run the tests
-python -m unittest tests.test_build_movie_dataset
-
-# 4. Build the sample and summary
-python scripts/build_movie_dataset.py
-```
-
-Coverage numbers for the report are in `data/processed/sampling_summary.json` → `coverage` and each film's `rule_qualified_posts` / `rule_qualified_daily_counts`.
-
-**Expected time:** the broader searches return more posts (especially `Spider-Man`), so collection may take roughly 20 minutes to 1.5 hours. This is an estimate; time one day first.
-
-**How to tell it worked:** Spider-Man's raw count should be well above 5,449, its filter pass rate should move closer to the other films', and `possibly_truncated_chunks` should be empty (if not, note it as a limitation).
+- **Collection needs to be redone** with the new searches. The new raw data goes into a separate `bluesky_release_week_v2` folder, so the old data isn't touched.
+- **Try one film first** (Spider-Man is the biggest): the new collection script hasn't been run against the live Bluesky API yet. Finished days are saved, so an interrupted run picks up where it stopped.
+- **Expected time:** the broader searches return more posts, so collection may take roughly 20 minutes to 1.5 hours. That's an estimate; timing one day first gives a better idea.
+- **Outputs:** by default the builder writes to `data/processed/`, so the current TSVs directly in `data/` are not overwritten.
+- **Save annotation work first** if outputs will replace the current TSVs, including any copies coded in Excel or Google Sheets. The new sample is a fresh random draw; match carried-over codes by the `uri` column, since post IDs change between runs.
+- **Coverage numbers** for the report are in `sampling_summary.json` → `coverage`, plus each film's `rule_qualified_posts` and `rule_qualified_daily_counts`.
+- **How to tell it worked:** Spider-Man's raw count should be well above 5,449, its filter pass rate should move closer to the other films', and `possibly_truncated_chunks` should be empty (if not, note it as a limitation).
 
 ---
 
