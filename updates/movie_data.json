@@ -1,0 +1,29 @@
+{
+  "_search_rule": "Same template for every film: the short name people use, its common spelling variants, its subtitle if it has one, and its joined hashtag form. Results for all queries are merged and de-duplicated; relevance is decided later by build_movie_dataset.py.",
+  "movies": [
+    {
+      "movie_id": "the_odyssey",
+      "movie_name": "The Odyssey",
+      "search_queries": ["Odyssey", "TheOdyssey"],
+      "release_date": "2026-07-17",
+      "sample_posts": 167,
+      "open_coding_posts": 67
+    },
+    {
+      "movie_id": "spider_man_brand_new_day",
+      "movie_name": "Spider-Man: Brand New Day",
+      "search_queries": ["Spider-Man", "Spiderman", "\"Brand New Day\"", "SpiderManBrandNewDay"],
+      "release_date": "2026-07-31",
+      "sample_posts": 167,
+      "open_coding_posts": 67
+    },
+    {
+      "movie_id": "moana_live_action",
+      "movie_name": "Moana (live-action)",
+      "search_queries": ["Moana", "Moana2026"],
+      "release_date": "2026-07-10",
+      "sample_posts": 166,
+      "open_coding_posts": 66
+    }
+  ]
+}
