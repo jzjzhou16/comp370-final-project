@@ -9,11 +9,12 @@ responses to three movies released in July 2026:
 - _Spider-Man: Brand New Day_
 - _Moana_ (live-action)
 
-The company is especially interested in each movie's visibility and reception
-relative to the other movies released around the same time. This analysis will
-answer:
+The analysis focuses on _Spider-Man: Brand New Day_ for topic development and
+annotation, and compares its coverage with the other movies released around
+the same time. This analysis will answer:
 
-1. What aspect or topic of a movie is the focus of each post?
+1. What aspect or topic of _Spider-Man: Brand New Day_ is the focus of each
+   post?
 2. How much coverage did each movie receive relative to the other movies?
 
 Conduct the analysis and submit a report discussing the findings.
@@ -32,11 +33,11 @@ API credentials. Otherwise, consider a platform with free access, such as:
 
 Justify the platform choice in the report's **Data** section.
 
-Collect **at least 500 posts total** across the three movies. Design the
-collection procedure to avoid biasing coverage volume toward or against any
-selected movie. Apply comparable time windows and collection/search procedures
-to each movie. Explain the search and sampling procedure so the volume
-comparisons are interpretable.
+Collect posts about all three movies for coverage comparison, using comparable
+search procedures and the same seven-day release-relative window for each.
+Annotate 500 posts about _Spider-Man: Brand New Day_; the coverage comparison
+uses the cleaned, rule-qualified counts for all three films, not the annotation
+sample sizes.
 
 Set filters so that all collected posts have a very high likelihood of being
 about one of the selected movies and are in English. Describe those filters and
@@ -50,8 +51,8 @@ links in posts.
 1. Conduct open coding on **200 posts** to develop the topic categories.
 2. Assign **exactly one topic** to each post.
 3. Develop between **3 and 8 topics** in total.
-4. After finalizing the topics, manually annotate the entire dataset of at least
-   500 posts using the topic scheme.
+4. After finalizing the topics, manually annotate all 500
+   _Spider-Man: Brand New Day_ posts using the topic scheme.
 
 Document the codebook and the annotation process in the report.
 A team-ready starting point is in [the draft topic codebook](docs/topic-codebook-draft.md);
@@ -76,12 +77,13 @@ the LLM model and prompt.
 
 ## Bluesky collection scripts
 
-The shared movie configuration is `data/movie_data.json`. Both collectors read
-the release dates, search terms, and movie IDs from this file. The dataset
-builder uses the same dates to filter release-week posts and selects **500 posts
-total**: 167 for _The Odyssey_, 167 for _Spider-Man: Brand New Day_, and 166 for
-_Moana_ (live-action). It also randomly selects 200 of those posts for open
-coding, with 67 from each of the first two movies and 66 from _Moana_.
+The shared movie configuration is `data/movie_data.json`. The collector uses
+the search queries, release dates, and movie IDs from this file. Each film is
+searched with a consistent strategy (short title, spelling/title variants,
+and hashtag form where available); query results are merged and deduplicated.
+The builder reports cleaned, rule-qualified counts for all three films and
+selects 500 _Spider-Man: Brand New Day_ posts, including a random 200-post
+subset for open coding. The other films are used for coverage comparison only.
 
 Install the collector dependencies:
 
@@ -107,31 +109,32 @@ python3 scripts/collect_release_week.py
 To collect one movie, use its ID from `data/movie_data.json`, for example:
 
 ```bash
-python3 scripts/collect_release_week.py --movie the_odyssey
+python3 scripts/collect_release_week.py --movie spider_man_brand_new_day
 ```
 
-The alternate `get_bluesky_posts.py` script searches a 30-day window from
-7 days before to 22 days after each release, capped at 3,000 posts per movie.
-The dataset builder expects the release-week files, not those alternate-window
-files:
+For the coverage comparison, collect all three films before building:
+
+```bash
+python3 scripts/collect_release_week.py
+```
+
+The collector saves resumable, six-hour query chunks in
+`data/raw/bluesky_release_week_v2/` and reports any chunks that Bluesky may
+have truncated. Run the builder after the three collections complete:
 
 ```bash
 python3 scripts/build_movie_dataset.py
 ```
 
-The builder uses different disambiguation cues for each title: _The Odyssey_
-needs a film-related cue or associated filmmaker/cast, _Spider-Man: Brand New
-Day_ accepts its full title and common title aliases, and _Moana_ needs a
-live-action/remake/cast cue or a 2026 film-context cue. These rules prioritize
-likely relevance, not sentiment; negative and positive opinions are both kept.
-They are triage filters, so manually verify sampled posts before coding.
+The builder applies the same relevance framework to each film: a title match
+plus an unambiguous title, cast/crew, film-specific, viewing, or theatrical
+release cue. It removes feed-attribution-only and standalone-link posts from
+the entire pool before reporting coverage. These are rule-qualified estimates,
+not a census or human-verified counts; inspect sampled posts before coding and
+report remaining recall and search-index limitations. Positive and negative
+opinions are both retained.
 
-The builder first draws each movie's annotation quota, then removes only
-feed-attribution-only posts and posts containing only standalone links. It
-replaces these from that movie's remaining qualified pool and logs the
-excluded/replacement URIs in `sampling_summary.json`. The 167/167/166 quotas
-are for annotation, not coverage. Comparing the unique, human-screened
-relevant-post counts from each movie's first seven days after its own release
-is a defensible release-week (event-time) comparison. The windows are equal in
-length but not the same calendar dates, so disclose that calendar events and
-platform conditions may differ.
+Coverage counts are in `data/processed/sampling_summary.json` under
+`coverage` and each movie's `rule_qualified_posts`. The equal-length windows
+are not the same calendar dates, so disclose that calendar events and platform
+conditions may differ.
