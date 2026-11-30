@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.build_movie_dataset import build_pool, non_substantive_reason, relevant_rule, run, write_tsv
+from scripts.build_movie_dataset import (
+    build_pool, non_substantive_reason, relevant_rule, run, sample_eligible, write_tsv)
 
 
 def row(text="", title="", description=""):
@@ -121,16 +122,18 @@ class PoolScreening(unittest.TestCase):
         self.assertEqual(removed["not_tagged_english"], 1)
         self.assertEqual(removed["failed_relevance_rule"], 1)
 
-    def test_posts_must_have_more_than_ten_words_for_coverage(self):
+    def test_short_posts_count_for_coverage_but_not_for_the_sample(self):
         ten_words = "Spider-Man: Brand New Day has a very exciting new trailer"
         eleven_words = ten_words + " today"
         stats, qualified = build_pool("spider_man_brand_new_day", [
             raw_post("ten", ten_words, "2026-07-31T10:00:00Z"),
             raw_post("eleven", eleven_words, "2026-07-31T10:00:00Z"),
         ])
-        self.assertEqual(stats["rule_qualified_posts"], 1)
-        self.assertEqual(stats["removed_by_reason"]["ten_or_fewer_words"], 1)
-        self.assertEqual([post["post_text"] for post in qualified], [eleven_words])
+        self.assertEqual(stats["rule_qualified_posts"], 2)
+        self.assertEqual(stats["rule_qualified_posts_over_10_words"], 1)
+        self.assertEqual(stats["relevant_posts_10_or_fewer_words"], 1)
+        self.assertNotIn("ten_or_fewer_words", stats["removed_by_reason"])
+        self.assertEqual([post["post_text"] for post in sample_eligible(qualified)], [eleven_words])
 
 
 class SpiderManSampleBuild(unittest.TestCase):
@@ -147,6 +150,13 @@ class SpiderManSampleBuild(unittest.TestCase):
                     "2026-07-31T10:00:00Z",
                 )
                 for i in range(500)
+            ] + [
+                raw_post(
+                    f"short{i}",
+                    f"Spider-Man: Brand New Day was great {i}",
+                    "2026-07-31T11:00:00Z",
+                )
+                for i in range(50)
             ]
             (raw_dir / "spider_man_brand_new_day.json").write_text(
                 json.dumps(spider_posts), encoding="utf-8"
@@ -164,6 +174,11 @@ class SpiderManSampleBuild(unittest.TestCase):
             self.assertTrue(all(row["movie"] == "Spider-Man: Brand New Day" for row in final))
             self.assertEqual(len(open_coding), 200)
             self.assertTrue(all(row["movie"] == "Spider-Man: Brand New Day" for row in open_coding))
+            self.assertTrue(all(len(row["post_text"].split()) > 10 for row in final))
+            summary = json.loads((out_dir / "sampling_summary.json").read_text(encoding="utf-8"))
+            coverage = summary["coverage"]["Spider-Man: Brand New Day"]
+            self.assertEqual(coverage["rule_qualified_posts"], 550)
+            self.assertEqual(coverage["rule_qualified_posts_over_10_words"], 500)
 
 
 if __name__ == "__main__":

@@ -129,15 +129,15 @@ python3 scripts/build_movie_dataset.py
 The builder applies the same relevance framework to each film: a title match
 plus an unambiguous title, cast/crew, film-specific, viewing, or theatrical
 release cue. It removes feed-attribution-only and standalone-link posts and
-requires more than 10 whitespace-delimited words across the entire pool before
-reporting coverage or sampling. This screens out very short posts, but can also
-exclude concise, meaningful reactions, so disclose the threshold as a coverage
-limitation. These are rule-qualified estimates, not a census or human-verified
-counts; inspect sampled posts before coding and report remaining recall and
-search-index limitations. Exported post text has embedded whitespace collapsed
-to spaces for spreadsheet readability; this does not add spreadsheet font
-colors, which TSV files cannot store. Positive and negative opinions are both
-retained.
+counts every rule-qualified post for coverage, regardless of length. The
+annotation sample requires more than 10 whitespace-delimited words so very
+short posts are excluded from coding, not coverage. The summary also reports
+the over-10-word count as a robustness comparison. These are rule-qualified
+estimates, not a census or human-verified counts; inspect sampled posts before
+coding and report remaining recall and search-index limitations. Exported post
+text has embedded whitespace collapsed to spaces for spreadsheet readability;
+this does not add spreadsheet font colors, which TSV files cannot store.
+Positive and negative opinions are both retained.
 
 Coverage counts are in `data/processed/sampling_summary.json` under
 `coverage` and each movie's `rule_qualified_posts`. The equal-length windows
