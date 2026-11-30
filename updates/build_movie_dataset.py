@@ -18,6 +18,11 @@ What changed from v1 (search for "FIX" in the code):
   FIX 2  The feed-attribution / link-only screen now runs on the WHOLE pool before anything
          is counted (v1 only screened the 500), so coverage counts exclude those posts.
          The feed regex no longer requires a colon after "Published on".
+  FIX 3  Posts with 10 or fewer whitespace-delimited words are excluded from the
+         annotation SAMPLE only (too short to code). They still count toward coverage,
+         because short posts can be about the film, and dropping them removed a different
+         share of each film's posts (23% Spider-Man, 18% Odyssey, 14% Moana). The summary
+         also reports coverage without short posts, as a robustness check.
 Not changed on purpose (documented as limitations instead): link-preview-only matches,
 duplicate texts from different post IDs, posts mis-tagged as English. TSV columns are
 the same as v1.
@@ -55,6 +60,7 @@ MOVIES = {
 }
 TOTAL_SELECTED = sum(movie["n"] for movie in MOVIES.values())
 TOTAL_OPEN_CODING = sum(movie["open_n"] for movie in MOVIES.values())
+MIN_WORDS = 10
 
 
 def rx(pattern: str, flags: int = 0) -> re.Pattern:
@@ -240,6 +246,16 @@ def normalize(slug: str, post: dict) -> tuple[dict | None, str]:
             "post_url": url, "uri": uri}, ""
 
 
+def word_count(row: dict) -> int:
+    return len(row["post_text"].split())
+
+
+def sample_eligible(qualified: list[dict]) -> list[dict]:
+    """FIX 3: posts long enough to annotate. Keeps the URI order of `qualified`, so the
+    seeded sample is identical to drawing from the old (pre-filtered) pool."""
+    return [row for row in qualified if word_count(row) > MIN_WORDS]
+
+
 def build_pool(slug: str, posts: list) -> tuple[dict, list[dict]]:
     """FIX 2: screen the whole pool, then apply relevance rules. Returns (stats, qualified)."""
     removed = Counter()
@@ -273,6 +289,7 @@ def build_pool(slug: str, posts: list) -> tuple[dict, list[dict]]:
             removed["failed_relevance_rule"] += 1
     qualified.sort(key=lambda r: r["uri"])  # stable order so the seed reproduces the sample
 
+    long_enough = sample_eligible(qualified)
     authors = Counter(r["author"] for r in qualified)
     stats = {
         "raw_retrieved_posts": len(posts),
@@ -282,6 +299,10 @@ def build_pool(slug: str, posts: list) -> tuple[dict, list[dict]]:
         "removed_by_reason": dict(sorted(removed.items())),
         "eligible_daily_counts": daily_counts(eligible),
         "rule_qualified_daily_counts": daily_counts(qualified),
+        # FIX 3: same counts without short posts (robustness check, and the pool the sample is drawn from)
+        "rule_qualified_posts_over_10_words": len(long_enough),
+        "relevant_posts_10_or_fewer_words": len(qualified) - len(long_enough),
+        "rule_qualified_daily_counts_over_10_words": daily_counts(long_enough),
         "relevance_rule_counts": dict(sorted(Counter(r["filter_reason"] for r in qualified).items())),
         "unique_authors_qualified": len(authors),
         "top_authors_qualified": [{"author": a, "posts": n} for a, n in authors.most_common(10)],
@@ -293,7 +314,11 @@ def write_tsv(path: Path, fields: list[str], rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields, delimiter="\t", extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            output_row = dict(row)
+            if isinstance(output_row.get("post_text"), str):
+                output_row["post_text"] = re.sub(r"\s+", " ", output_row["post_text"]).strip()
+            writer.writerow(output_row)
 
 
 def daily_counts(rows: list[dict]) -> dict[str, int]:
@@ -306,9 +331,10 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
         "sampling_method": (
             "Per film: merge all search queries; deduplicate URI; require English tag and the "
             "seven-day release window; drop feed-attribution-only and link-only posts from the whole "
-            "pool; apply the shared relevance logic. "
-            "rule_qualified_posts is the coverage count. Each film's annotation quota is then drawn "
-            f"uniformly at random from its qualified pool; the {TOTAL_OPEN_CODING}-post open-coding "
+            "pool; apply the shared relevance logic. rule_qualified_posts is the coverage count "
+            "(all lengths). Each film's annotation quota is then drawn uniformly at random from its "
+            "qualified posts with more than 10 whitespace-delimited words; the "
+            f"{TOTAL_OPEN_CODING}-post open-coding "
             f"subset is drawn at random from the {TOTAL_SELECTED} using fixed film quotas."
         ),
         "total_selected": TOTAL_SELECTED,
@@ -318,7 +344,10 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
         "limitations": [
             "Rule-qualified means likely relevant, not human verified; estimate precision with relevance_check.",
             "Keyword rules may miss indirect discussion; recall can differ by film.",
-            "The near-equal annotation quotas are deliberate; do not interpret them as relative coverage.",
+            "The annotation sample excludes posts of 10 or fewer words, so short reactions are "
+            "under-represented in topic results; coverage counts include them (see "
+            "rule_qualified_posts_over_10_words for the count without them).",
+            "The annotation sample covers the focal film only; quotas are not coverage estimates.",
             "Retrieved Bluesky search volume is not guaranteed to be exhaustive (see possibly_truncated_chunks "
             "in the collector summaries).",
             "Language relies on the API-provided language tag and may contain errors.",
@@ -327,7 +356,7 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
         ],
     }
 
-    qualified_by_movie = {}
+    qualified_by_movie, sampleable_by_movie = {}, {}
     for slug, cfg in MOVIES.items():
         source = raw_dir / f"{slug}.json"
         if not source.is_file():
@@ -336,9 +365,11 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
         if not isinstance(posts, list):
             raise ValueError(f"Expected a JSON list of posts in {source}")
         stats, qualified = build_pool(slug, posts)
-        if len(qualified) < cfg["n"]:
-            raise RuntimeError(f"{cfg['name']}: only {len(qualified)} qualified posts, {cfg['n']} needed.")
+        sampleable = sample_eligible(qualified)
+        if len(sampleable) < cfg["n"]:
+            raise RuntimeError(f"{cfg['name']}: only {len(sampleable)} sample-eligible posts, {cfg['n']} needed.")
         qualified_by_movie[slug] = qualified
+        sampleable_by_movie[slug] = sampleable
         report["movies"][slug] = {
             "name": cfg["name"],
             "search_queries": cfg["queries"],
@@ -350,11 +381,18 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
         }
         print(f"{cfg['name']}: raw {stats['raw_retrieved_posts']:,} | eligible "
               f"{stats['eligible_english_unique_posts']:,} | cleaned {stats['cleaned_posts']:,} | "
-              f"qualified {stats['rule_qualified_posts']:,} | selecting {cfg['n']}")
+              f"qualified {stats['rule_qualified_posts']:,} | over 10 words "
+              f"{stats['rule_qualified_posts_over_10_words']:,} | selecting {cfg['n']}")
 
     total = sum(len(q) for q in qualified_by_movie.values())
+    total_long = sum(len(q) for q in sampleable_by_movie.values())
     report["coverage"] = {
-        MOVIES[s]["name"]: {"rule_qualified_posts": len(q), "share_of_three_films": round(len(q) / total, 4)}
+        MOVIES[s]["name"]: {
+            "rule_qualified_posts": len(q),
+            "share_of_three_films": round(len(q) / total, 4) if total else 0,
+            "rule_qualified_posts_over_10_words": len(sampleable_by_movie[s]),
+            "share_over_10_words": round(len(sampleable_by_movie[s]) / total_long, 4) if total_long else 0,
+        }
         for s, q in qualified_by_movie.items()
     }
 
@@ -362,7 +400,7 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
     rng = random.Random(seed)
     selected = []
     for slug, cfg in MOVIES.items():
-        sample = rng.sample(qualified_by_movie[slug], cfg["n"])
+        sample = rng.sample(sampleable_by_movie[slug], cfg["n"])
         report["movies"][slug]["selected_daily_counts"] = daily_counts(sample)
         selected.extend(sample)
     if len({p["uri"] for p in selected}) != TOTAL_SELECTED:
@@ -389,9 +427,10 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
     (out_dir / "sampling_summary.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    print("\nCoverage (rule-qualified posts):")
+    print("\nCoverage (rule-qualified posts; in brackets: without posts of 10 or fewer words):")
     for name, c in report["coverage"].items():
-        print(f"  {name}: {c['rule_qualified_posts']:,} ({c['share_of_three_films']:.1%})")
+        print(f"  {name}: {c['rule_qualified_posts']:,} ({c['share_of_three_films']:.1%})  "
+              f"[{c['rule_qualified_posts_over_10_words']:,} ({c['share_over_10_words']:.1%})]")
     print(f"\nSaved final_500_posts.tsv, open_coding_200.tsv, sampling_summary.json in {out_dir}")
     print("Note: selected posts still require human relevance checks during annotation.")
 
