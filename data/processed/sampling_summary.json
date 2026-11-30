@@ -1,0 +1,314 @@
+{
+  "random_seed": 3702026,
+  "sampling_method": "Per film: merge all search queries; deduplicate URI; require English tag and the seven-day release window; drop feed-attribution-only and link-only posts from the whole pool; require more than 10 whitespace-delimited words; apply the shared relevance logic. rule_qualified_posts is the coverage count. Each film's annotation quota is then drawn uniformly at random from its qualified pool; the 200-post open-coding subset is drawn at random from the 500 using fixed film quotas.",
+  "total_selected": 500,
+  "total_open_coding": 200,
+  "coverage": {
+    "The Odyssey": {
+      "rule_qualified_posts": 20640,
+      "share_of_three_films": 0.6225
+    },
+    "Spider-Man: Brand New Day": {
+      "rule_qualified_posts": 11333,
+      "share_of_three_films": 0.3418
+    },
+    "Moana (live-action)": {
+      "rule_qualified_posts": 1183,
+      "share_of_three_films": 0.0357
+    }
+  },
+  "movies": {
+    "the_odyssey": {
+      "name": "The Odyssey",
+      "search_queries": [
+        "Odyssey",
+        "TheOdyssey"
+      ],
+      "window_start_inclusive_utc": "2026-07-17",
+      "window_end_exclusive_utc": "2026-07-24",
+      "raw_retrieved_posts": 41209,
+      "eligible_english_unique_posts": 40943,
+      "cleaned_posts": 39275,
+      "rule_qualified_posts": 20640,
+      "removed_by_reason": {
+        "bare_link_only": 1053,
+        "empty_text": 266,
+        "failed_relevance_rule": 11611,
+        "feed_attribution_only": 615,
+        "ten_or_fewer_words": 7024
+      },
+      "eligible_daily_counts": {
+        "2026-07-17": 6490,
+        "2026-07-18": 6437,
+        "2026-07-19": 6717,
+        "2026-07-20": 5037,
+        "2026-07-21": 4530,
+        "2026-07-22": 6941,
+        "2026-07-23": 4791
+      },
+      "rule_qualified_daily_counts": {
+        "2026-07-17": 3453,
+        "2026-07-18": 3375,
+        "2026-07-19": 3436,
+        "2026-07-20": 2680,
+        "2026-07-21": 2399,
+        "2026-07-22": 3052,
+        "2026-07-23": 2245
+      },
+      "relevance_rule_counts": {
+        "full_title": 2100,
+        "title_plus_cast_or_crew": 6557,
+        "title_plus_film_specific_cue": 10138,
+        "title_plus_theatrical_cue": 1816,
+        "title_plus_viewing_cue": 29
+      },
+      "unique_authors_qualified": 14698,
+      "top_authors_qualified": [
+        {
+          "author": "did:plc:hjloomm2tkve3pmfgbxegl3v",
+          "posts": 82
+        },
+        {
+          "author": "did:plc:cehs2x43qqdmbngwhw7a5r5b",
+          "posts": 53
+        },
+        {
+          "author": "did:plc:dtg2oeh4jj3lmbcxyxl6nm34",
+          "posts": 48
+        },
+        {
+          "author": "did:plc:knsszrujdducsne2yxvzqhph",
+          "posts": 37
+        },
+        {
+          "author": "did:plc:brlra5qviwsbansrgtrtcnn6",
+          "posts": 34
+        },
+        {
+          "author": "did:plc:cbhnuflsctq2s7mu4iqcuauq",
+          "posts": 34
+        },
+        {
+          "author": "did:plc:m2yuqynl2cttvi4k5453yegh",
+          "posts": 27
+        },
+        {
+          "author": "did:plc:pkd264vduwpl67wsshpwnvjb",
+          "posts": 25
+        },
+        {
+          "author": "did:plc:rbxp2vogpilryavecvvezc7r",
+          "posts": 23
+        },
+        {
+          "author": "did:plc:ntn66gc3is6pcdbia2l7oswx",
+          "posts": 22
+        }
+      ],
+      "selected_for_annotation": 0,
+      "selected_for_open_coding": 0,
+      "selected_daily_counts": {}
+    },
+    "spider_man_brand_new_day": {
+      "name": "Spider-Man: Brand New Day",
+      "search_queries": [
+        "Spider-Man",
+        "Spiderman",
+        "\"Brand New Day\"",
+        "SpiderManBrandNewDay"
+      ],
+      "window_start_inclusive_utc": "2026-07-31",
+      "window_end_exclusive_utc": "2026-08-07",
+      "raw_retrieved_posts": 28544,
+      "eligible_english_unique_posts": 27994,
+      "cleaned_posts": 27651,
+      "rule_qualified_posts": 11333,
+      "removed_by_reason": {
+        "bare_link_only": 343,
+        "empty_text": 550,
+        "failed_relevance_rule": 9862,
+        "ten_or_fewer_words": 6456
+      },
+      "eligible_daily_counts": {
+        "2026-07-31": 5175,
+        "2026-08-01": 5235,
+        "2026-08-02": 4790,
+        "2026-08-03": 4287,
+        "2026-08-04": 3292,
+        "2026-08-05": 2707,
+        "2026-08-06": 2508
+      },
+      "rule_qualified_daily_counts": {
+        "2026-07-31": 2309,
+        "2026-08-01": 2114,
+        "2026-08-02": 1987,
+        "2026-08-03": 1779,
+        "2026-08-04": 1241,
+        "2026-08-05": 1060,
+        "2026-08-06": 843
+      },
+      "relevance_rule_counts": {
+        "full_title": 5060,
+        "title_plus_cast_or_crew": 1047,
+        "title_plus_film_specific_cue": 3599,
+        "title_plus_theatrical_cue": 1081,
+        "title_plus_viewing_cue": 546
+      },
+      "unique_authors_qualified": 7970,
+      "top_authors_qualified": [
+        {
+          "author": "did:plc:yic4eez4gizdbpb7hrebcgwz",
+          "posts": 80
+        },
+        {
+          "author": "did:plc:knsszrujdducsne2yxvzqhph",
+          "posts": 50
+        },
+        {
+          "author": "did:plc:dtg2oeh4jj3lmbcxyxl6nm34",
+          "posts": 35
+        },
+        {
+          "author": "did:plc:5rvuhwzkodw5c7nqfukybmps",
+          "posts": 33
+        },
+        {
+          "author": "did:plc:m2yuqynl2cttvi4k5453yegh",
+          "posts": 33
+        },
+        {
+          "author": "did:plc:brlra5qviwsbansrgtrtcnn6",
+          "posts": 32
+        },
+        {
+          "author": "did:plc:pkpjymimzykycugzjovzxeuw",
+          "posts": 28
+        },
+        {
+          "author": "did:plc:drjl6r2eahnzjqkhspuptlwj",
+          "posts": 26
+        },
+        {
+          "author": "did:plc:k5hmi45on5qt3mkftmjrtjsj",
+          "posts": 24
+        },
+        {
+          "author": "did:plc:uwor4mycpth4ewioejyxouxk",
+          "posts": 24
+        }
+      ],
+      "selected_for_annotation": 500,
+      "selected_for_open_coding": 200,
+      "selected_daily_counts": {
+        "2026-07-31": 93,
+        "2026-08-01": 95,
+        "2026-08-02": 90,
+        "2026-08-03": 77,
+        "2026-08-04": 53,
+        "2026-08-05": 46,
+        "2026-08-06": 46
+      }
+    },
+    "moana_live_action": {
+      "name": "Moana (live-action)",
+      "search_queries": [
+        "Moana",
+        "Moana2026"
+      ],
+      "window_start_inclusive_utc": "2026-07-10",
+      "window_end_exclusive_utc": "2026-07-17",
+      "raw_retrieved_posts": 2222,
+      "eligible_english_unique_posts": 2187,
+      "cleaned_posts": 1988,
+      "rule_qualified_posts": 1183,
+      "removed_by_reason": {
+        "bare_link_only": 40,
+        "empty_text": 35,
+        "failed_relevance_rule": 526,
+        "feed_attribution_only": 159,
+        "ten_or_fewer_words": 279
+      },
+      "eligible_daily_counts": {
+        "2026-07-10": 454,
+        "2026-07-11": 418,
+        "2026-07-12": 386,
+        "2026-07-13": 417,
+        "2026-07-14": 229,
+        "2026-07-15": 149,
+        "2026-07-16": 134
+      },
+      "rule_qualified_daily_counts": {
+        "2026-07-10": 256,
+        "2026-07-11": 232,
+        "2026-07-12": 219,
+        "2026-07-13": 218,
+        "2026-07-14": 117,
+        "2026-07-15": 70,
+        "2026-07-16": 71
+      },
+      "relevance_rule_counts": {
+        "full_title": 516,
+        "title_plus_cast_or_crew": 38,
+        "title_plus_film_specific_cue": 421,
+        "title_plus_theatrical_cue": 175,
+        "title_plus_viewing_cue": 33
+      },
+      "unique_authors_qualified": 870,
+      "top_authors_qualified": [
+        {
+          "author": "did:plc:dtg2oeh4jj3lmbcxyxl6nm34",
+          "posts": 17
+        },
+        {
+          "author": "did:plc:7t2urmt3i33jl6tjgiolio6g",
+          "posts": 15
+        },
+        {
+          "author": "did:plc:7cdn4paeowhbil46md2jjlqz",
+          "posts": 14
+        },
+        {
+          "author": "did:plc:uwor4mycpth4ewioejyxouxk",
+          "posts": 13
+        },
+        {
+          "author": "did:plc:i6zuhctlor7rcuks4qyghz4d",
+          "posts": 12
+        },
+        {
+          "author": "did:plc:brlra5qviwsbansrgtrtcnn6",
+          "posts": 9
+        },
+        {
+          "author": "did:plc:cehs2x43qqdmbngwhw7a5r5b",
+          "posts": 9
+        },
+        {
+          "author": "did:plc:svurunqmdm4njcr4rktpd3s7",
+          "posts": 9
+        },
+        {
+          "author": "did:plc:vbtpmcuytob6usv5v67fjqkv",
+          "posts": 9
+        },
+        {
+          "author": "did:plc:3wcgg7vpmac3vrmbtzulvmya",
+          "posts": 7
+        }
+      ],
+      "selected_for_annotation": 0,
+      "selected_for_open_coding": 0,
+      "selected_daily_counts": {}
+    }
+  },
+  "limitations": [
+    "Rule-qualified means likely relevant, not human verified; estimate precision with relevance_check.",
+    "Keyword rules may miss indirect discussion; recall can differ by film.",
+    "The 10-word minimum excludes concise but potentially meaningful posts and reduces the coverage estimate.",
+    "The near-equal annotation quotas are deliberate; do not interpret them as relative coverage.",
+    "Retrieved Bluesky search volume is not guaranteed to be exhaustive (see possibly_truncated_chunks in the collector summaries).",
+    "Language relies on the API-provided language tag and may contain errors.",
+    "Relevance can rest on link-preview text that coders do not see in the TSV.",
+    "Duplicate texts posted under different post IDs are not removed."
+  ]
+}

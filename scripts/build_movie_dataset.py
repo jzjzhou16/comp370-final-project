@@ -18,6 +18,8 @@ What changed from v1 (search for "FIX" in the code):
   FIX 2  The feed-attribution / link-only screen now runs on the WHOLE pool before anything
          is counted (v1 only screened the 500), so coverage counts exclude those posts.
          The feed regex no longer requires a colon after "Published on".
+  FIX 3  Posts with 10 or fewer whitespace-delimited words are excluded before coverage
+         counts and sampling.
 Not changed on purpose (documented as limitations instead): link-preview-only matches,
 duplicate texts from different post IDs, posts mis-tagged as English. TSV columns are
 the same as v1.
@@ -55,6 +57,7 @@ MOVIES = {
 }
 TOTAL_SELECTED = sum(movie["n"] for movie in MOVIES.values())
 TOTAL_OPEN_CODING = sum(movie["open_n"] for movie in MOVIES.values())
+MIN_WORDS = 10
 
 
 def rx(pattern: str, flags: int = 0) -> re.Pattern:
@@ -266,6 +269,9 @@ def build_pool(slug: str, posts: list) -> tuple[dict, list[dict]]:
 
     qualified = []
     for row in cleaned:
+        if len(row["post_text"].split()) <= MIN_WORDS:
+            removed["ten_or_fewer_words"] += 1
+            continue
         reason = relevant_rule(slug, row)
         if reason:
             qualified.append({**row, "filter_reason": reason})
@@ -293,7 +299,11 @@ def write_tsv(path: Path, fields: list[str], rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields, delimiter="\t", extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            output_row = dict(row)
+            if isinstance(output_row.get("post_text"), str):
+                output_row["post_text"] = re.sub(r"\s+", " ", output_row["post_text"]).strip()
+            writer.writerow(output_row)
 
 
 def daily_counts(rows: list[dict]) -> dict[str, int]:
@@ -306,7 +316,7 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
         "sampling_method": (
             "Per film: merge all search queries; deduplicate URI; require English tag and the "
             "seven-day release window; drop feed-attribution-only and link-only posts from the whole "
-            "pool; apply the shared relevance logic. "
+            "pool; require more than 10 whitespace-delimited words; apply the shared relevance logic. "
             "rule_qualified_posts is the coverage count. Each film's annotation quota is then drawn "
             f"uniformly at random from its qualified pool; the {TOTAL_OPEN_CODING}-post open-coding "
             f"subset is drawn at random from the {TOTAL_SELECTED} using fixed film quotas."
@@ -318,6 +328,8 @@ def run(raw_dir: Path, out_dir: Path, seed: int) -> None:
         "limitations": [
             "Rule-qualified means likely relevant, not human verified; estimate precision with relevance_check.",
             "Keyword rules may miss indirect discussion; recall can differ by film.",
+            "The 10-word minimum excludes concise but potentially meaningful posts and reduces the "
+            "coverage estimate.",
             "The near-equal annotation quotas are deliberate; do not interpret them as relative coverage.",
             "Retrieved Bluesky search volume is not guaranteed to be exhaustive (see possibly_truncated_chunks "
             "in the collector summaries).",
