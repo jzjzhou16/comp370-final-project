@@ -1,24 +1,26 @@
 # Spider-Man: Brand New Day: Bluesky Post Codebook
 
+Dec 1, 2026 · @Zhaoshen
+
 ## Scope
 
-Every post gets exactly two labels: a relevance\_check (relevant or irrelevant) and one topic\_code out of seven. The unit is a single Bluesky post, judged on its own text. Do not open links, threads or replies.
+Every post gets a relevance\_check (relevant or irrelevant). Each relevant post also gets a primary topic\_code and, when it has a second real focus, a topic\_code\_2. The unit is a single Bluesky post, judged on its own text. Do not open links, threads or replies.
 
-- **Code what the post is mainly doing.** Ask "why did this person post this?" and pick the code that answers it.
-- **One code per post.** A post can touch several topics, but it gets only one code. Use the tie-breaking rules below.
-- **Language:** posts not in English are irrelevant; leave topic\_code blank (e.g. P0182 is in Spanish). The project brief requires English posts only.
+- **Code what the post is mainly doing.** Ask "why did this person post this?" and make the code that answers it the primary code.
+- **Up to two codes per post.** Every relevant post gets a primary code. Add a second code only for a second real focus, not a passing mention. The tie-breaking rules below decide which code is primary.
+- **Language:** posts in other languages are coded the same way (e.g. P0182 is in Spanish and coded REACT).
 - **Film references:** "the new Spider-Man", "BND", "Brand New Day", "Spider-Man 4" and "the new Spidey movie" all count as references to the film.
 
 This codebook adapts the team's seven codes to the 30-post calibration sample (calibration\_shared\_30.tsv). Post IDs below refer to that file.
 
 ## Step 1: relevance\_check
 
-A post is **relevant** if Spider-Man: Brand New Day itself is part of what the post is about. It is **irrelevant** if the film is only a hook to get attention for something else. In the calibration sample, 25 of 30 posts are relevant.
+A post is **relevant** if Spider-Man: Brand New Day itself is part of what the post is about. It is **irrelevant** if the film is only a hook to get attention for something else. In the calibration sample, 26 of 30 posts are relevant.
 
 | Label | Rule | Examples |
 | --- | --- | --- |
 | relevant | The film, its release, its box office, its cast in connection with it, or seeing it is a real subject of the post | P0037 "Just saw Brand New Day. Absolutely loved it!!" · P0459 $927M opening · P0303 IMAX showtimes |
-| irrelevant | The film is named only to draw attention; take it out and the post's point doesn't change | P0449 (promotes Coyote vs ACME) · P0181 (promotes own stop-motion video) · P0088 (emcee self-promo) · P0322 (link to own reviews, no opinion in the post) · P0182 (not in English) |
+| irrelevant | The film is named only to draw attention; take it out and the post's point doesn't change | P0449 (promotes Coyote vs ACME) · P0181 (promotes own stop-motion video) · P0088 (emcee self-promo) · P0322 (link to own reviews, no opinion in the post) |
 
 **Edge cases**
 
@@ -30,30 +32,13 @@ A post is **relevant** if Spider-Man: Brand New Day itself is part of what the p
 
 None of the team's codes fits self-promotion, so irrelevant posts get no topic\_code; leave the column blank.
 
-## Tweaks to the team codebook
-
-The team's seven codes fit 25 of the 30 posts once their definitions are sharpened. No code needs to be added or removed. Of the other 5 posts, 4 are self-promotion, which no code covers, and 1 is not in English, so all 5 are marked irrelevant.
-
-| Code | Tweak | Why (sample posts) |
-| --- | --- | --- |
-| REACT | Add superlative rankings of this film and verdicts that list several aspects in passing | P0431 and P0206 rank the film but are verdicts, not franchise discussion (FANDOM); P0043 touches pacing, look and acting in one breath |
-| NAR | Add specific scene or story details, comic-book lore, and the film's message, including cast quotes about it | P0007 (Little Caesars), P0074 (The Hand), P0326 (Holland on the message) had no clear home |
-| CHAR | Exclude one-line performance praise inside an overall verdict (→ REACT) | P0043 "Tom actually feels like Spider-Man" |
-| CRAFT | Limit format experience to how the film looks or sounds in IMAX/4DX; showtimes and screen availability go to BIZ | P0303 mentions IMAX but is about scheduling |
-| BIZ | Rename to "Box office, exhibition, and moviegoing"; add showtimes, screen swaps, seats, and plans or struggles to see the film | P0303, P0422, P0446 had no home; BIZ already covered ticket availability and attendance |
-| FANDOM | Spell out jokes, parody, invented scenes, and wishes for where the franchise goes | P0255, P0137, P0012, P0029 |
-| CULT | Add: a culture-war post that cites box office as evidence stays CULT | P0386 |
-| Relevance | Self-promotion, link-only and non-English posts → irrelevant, no topic\_code | P0449, P0181, P0088, P0322, P0182 |
-
-CRAFT has no posts in this sample, and CHAR and CULT have one each. The team's examples come from The Odyssey and Moana, so these codes will likely fill up in the full data. Keep them.
-
 ## Step 2: topic codes
 
-Assign exactly one of these seven codes to each relevant post. Added wording from the tweaks is in bold.
+Give each relevant post a primary code from these seven, plus a second code if it has a second real focus. Wording added to the team's definitions is in bold.
 
 | Code | Topic | Calibration examples | n |
 | --- | --- | --- | --- |
-| REACT | Overall evaluation and recommendation | P0037, P0127, P0431, P0206, P0043 | 8 |
+| REACT | Overall evaluation and recommendation | P0037, P0127, P0431, P0206, P0043 | 9 |
 | BIZ | Box office, exhibition, and moviegoing | P0459, P0260, P0154, P0303, P0422 | 7 |
 | NAR | Narrative, themes, and adaptation | P0074, P0222, P0007, P0326 | 4 |
 | FANDOM | Franchise, fandom, and fan activity | P0255, P0137, P0012, P0029 | 4 |
@@ -65,7 +50,7 @@ Assign exactly one of these seven codes to each relevant post. Added wording fro
 
 A broad rating, general praise or criticism, or a recommendation, with no more specific aspect as the main focus. **Includes superlative rankings of this film and verdicts that name several aspects in passing.**
 
-- **Sample:** P0037 "Just saw Brand New Day. Absolutely loved it!!" · P0431 "Best spider man movie. Hands down." · P0206 "doesn't top No Way Home for me" · P0043 (pacing, look and Tom Holland in one line)
+- **Sample:** P0037 "Just saw Brand New Day. Absolutely loved it!!" · P0431 "Best spider man movie. Hands down." · P0206 "doesn't top No Way Home for me" · P0043 (pacing, look and Tom Holland in one line) · P0182 (Spanish; rewatched it, loved it)
 - **Not REACT:** comparing franchise entries as the subject → FANDOM. One aspect developed in detail → that aspect's code.
 - **Edge case:** "saw it in IMAX, loved it" is REACT. It becomes CRAFT only if the post says something about the format itself.
 
@@ -119,7 +104,7 @@ Visuals, cinematography, editing, sound, music, effects, action, runtime, or **h
 
 ## Breaking ties
 
-When a post fits more than one code, go through these steps in order and stop at the first one that settles it.
+When a post fits more than one code, these steps pick its primary code. Go through them in order and stop at the first one that settles it.
 
 1. **Main-focus test.** What does the poster most want you to take away? Code that. Other topics are supporting material.
 2. **Several-aspects rule.** If the post names two or more aspects briefly (a clause each) and none is developed, it's REACT. P0043 mentions pacing, the look and Tom Holland in one breath: REACT.
@@ -132,7 +117,7 @@ When a post fits more than one code, go through these steps in order and stop at
    5. FANDOM
    6. BIZ
    7. REACT
-5. **Flag it.** If you're still unsure, pick your best code and write "?" plus a few words in a notes column. Don't give a post two codes. Discuss flagged posts as a team.
+5. **Flag it.** If you're still unsure, pick your best code and write "?" plus a few words in a notes column. Discuss flagged posts as a team.
 
 The order runs from specific readings of the film to general ones, so REACT, the catch-all, loses every tie. Steps 1 to 3 come first: P0303 mentions IMAX (CRAFT ranks higher) but is about when the poster can get a screen, so it's BIZ.
 
@@ -150,6 +135,14 @@ The order runs from specific readings of the film to general ones, so REACT, the
 | BIZ vs CULT | CULT if the money is evidence for a culture-war point | Main-focus test | P0386 |
 | BIZ vs CHAR | BIZ if the numbers are the point, even with actor praise | Removal test | P0154 |
 
+**When to add a second code**
+
+- **Add one** when the post gives a second topic real attention: at least a full sentence that would earn that code on its own. P0154 is BIZ (the opening number) plus CHAR (a sentence on why people like Holland's run).
+- **Don't add one** for a throwaway clause. P0137's "pretty fun" doesn't add REACT to FANDOM.
+- **Several-aspects posts stay REACT only.** Naming pacing, the look and the lead in one line (P0043) doesn't earn three codes.
+- **Never more than two.** If a post seems to need three, keep the two it spends the most words on.
+- **Reporting:** use primary codes for topic shares so they add up to 100%. Report second codes separately, as how often topics appear together.
+
 **When coders disagree:** each coder codes alone first. Afterward, compare and talk through each disagreement using the steps above. If the codebook didn't cover the case, add it as a new edge case so the next round is consistent.
 
 ## Quick reference
@@ -157,9 +150,3 @@ The order runs from specific readings of the film to general ones, so REACT, the
 &#91;embedded content: decision ladder · 7 codes in precedence order\]
 
 Each "no" moves one row down. P0137, for example, stops at FANDOM on row 5, even though it also says the film was "pretty fun".
-
-## Change log
-
-| Version | Changes | Evidence |
-| --- | --- | --- |
-| v2 | Kept all seven codes (REACT, BIZ, NAR, FANDOM, CHAR, CULT, CRAFT) and sharpened their definitions: REACT now covers superlative rankings of this film and verdicts naming several aspects in passing; NAR adds specific scene and story details, comic-book lore, and the film's message, including cast quotes about it; CHAR excludes one-line performance praise inside a verdict; CRAFT is limited to how the film looks or sounds in a premium format; BIZ is renamed "Box office, exhibition, and moviegoing" and adds showtimes, screen swaps, seats, and plans or struggles to see the film; FANDOM adds jokes, parody, invented scenes, and wishes for the franchise; CULT keeps culture-war posts that cite box office as evidence. Relevance: self-promotion, link-only and non-English posts are irrelevant and get no topic\_code. Proposed codes TANG, COMPARE and CRITIQUE were not adopted. | Calibration round: 3 coders independently coded the same 30 posts. Relevance: unanimous on 22/30. Topics (22 posts all marked relevant): 9 unanimous, 11 two-to-one, 2 three-way splits; Fleiss' κ = 0.49. After discussion: 25 relevant, 5 irrelevant; REACT 8, BIZ 7, NAR 4, FANDOM 4, CHAR 1, CULT 1, CRAFT 0. |
