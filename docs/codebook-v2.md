@@ -139,9 +139,18 @@ The order runs from specific readings of the film to general ones, so REACT, the
 
 ## Quick reference
 
-&#91;embedded content: decision ladder · 7 codes in precedence order\]
+Ask in order and stop at the first "yes":
 
-Each "no" moves one row down. P0137, for example, stops at FANDOM on row 5, even though it also says the film was "pretty fun".
+1. Not about the film, not in English, or self-promotion? → irrelevant (no code)
+2. A claim about society, politics or real-world values? → **CULT**
+3. About the real story, a real scene or the film's message (not a joke or invented scene)? → **NAR**
+4. About one character or performance? → **CHAR**
+5. About how it looks or sounds? → **CRAFT**
+6. A joke, fan theory, lore or franchise wish? → **FANDOM**
+7. About box office, screenings or seeing it? → **BIZ**
+8. Otherwise, an overall verdict → **REACT**
+
+P0137, for example, stops at FANDOM on row 6, even though it also says the film was "pretty fun". Use the ladder only after the main-focus test: a post that mentions a scene in passing inside a verdict is still REACT (P0043).
 
 ## Change log
 
