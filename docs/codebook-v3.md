@@ -55,7 +55,7 @@ A broad rating, general praise or criticism, or a recommendation, with no more s
 
 ### BIZ: Box office, and exhibition
 
-Grosses, budgets, opening performance, ticket availability, theatre attendance, censorship or distribution, marketing, studio decisions and remake strategy. **Includes showtimes, screen swaps, seats, and plans or struggles to see the film.**
+Grosses, budgets, opening performance, censorship or distribution, marketing, studio decisions and remake strategy. **Includes showtimes, screen swaps, seats, and plans or struggles to see the film.**
 
 - **Sample:** P0459 ($927M opening) · P0260 (biggest combined weekend) · P0154 ($350M opening) · P0168 (hits fund smaller films) · P0303 (theatre swapping IMAX Odyssey for Spider-Man) · P0422 (front-row seat) · P0446 (fitting the film into a busy week)
 - **Not BIZ:** box office used as evidence in a culture-war argument → CULT (P0386). Records used to sell a service → irrelevant (P0088).
@@ -65,8 +65,8 @@ Grosses, budgets, opening performance, ticket availability, theatre attendance, 
 
 ticket availability, theatre attendance, screen specs, film craft, visuals, cinematpggraphy, editting, sound, music, effects, action, runtime, and design, . **Includes showtimes, screen swaps, seats, feel in premium film format (IMAX or 4DX), and plans or struggles to see the film.** 
 
-- **Not CRAFT:** "Looks like a real movie" inside a verdict → REACT (P0043).
-- **Edge case:** pacing is NAR (structure), but editing that makes scenes feel rushed or chopy is CRAFT. Code by whether the post talks about the story or filmmaking.
+- **Not THEATER:** "Looks like a real movie" inside a verdict → REACT (P0043).
+- **Edge case:** pacing is NAR (structure), but editing that makes scenes feel rushed or chopy is THEATER. Code by whether the post talks about the story or filmmaking.
 
 ### NAR: Narrative, themes, and adaptation
 
@@ -100,14 +100,9 @@ Political or religious readings, representation, identity, culture-war arguments
 - **Not CULT:** describing or interpreting the film's message without a real-world judgment → NAR (P0326).
 - **Edge case:** a post only noting the cast's diversity is CHAR; a post arguing about what that diversity means is CULT.
 
-### CRAFT: Film craft and spectacle
-
-Visuals, cinematography, editing, sound, music, effects, action, runtime, or **how the film looks or sounds in a premium format such as IMAX or 4DX.**
-- **Not CRAFT:** showtimes, screen availability or seats → BIZ (P0303, P0422). "Looks like a real movie" inside a verdict → REACT (P0043).
-
 ### HUM: Humor and sarcatsic breaks
 
-- **Sample:**c
+- **Sample:**
 - **Not HUM**
 - **Edge case:**
 
