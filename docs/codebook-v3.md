@@ -37,7 +37,7 @@ Assign these codes to each relevant post (more than one is allowed during open c
 | Code | Topic | Calibration examples | n |
 | --- | --- | --- | --- |
 | REACT | Overall evaluation and recommendation | P0037, P0127, P0431, P0206, P0043 | 8 |
-| BIZ | Box office, and exhibition | P0459, P0260, P0154, P0303, P0422 | 7 |
+| BIZ | Box office, and exhibition | P0459, P0260, P0154, P0303, P0422 | - |
 | THEATER | Moviegoing, film craft, and theater specifics | - | - |
 | NAR | Narrative, themes, and adaptation | P0007, P0326 | 2 |
 | FANDOM | Franchise, fandom, and fan activity | P0255, P0137, P0074, P0029 | 4 |
@@ -55,9 +55,9 @@ A broad rating, general praise or criticism, or a recommendation, with no more s
 
 ### BIZ: Box office, and exhibition
 
-Grosses, budgets, opening performance, censorship or distribution, marketing, studio decisions and remake strategy. **Includes showtimes, screen swaps, seats, and plans or struggles to see the film.**
+Grosses, budgets, opening performance, censorship or distribution, marketing, studio decisions and remake strategy.
 
-- **Sample:** P0459 ($927M opening) · P0260 (biggest combined weekend) · P0154 ($350M opening) · P0168 (hits fund smaller films) · P0303 (theatre swapping IMAX Odyssey for Spider-Man) · P0422 (front-row seat) · P0446 (fitting the film into a busy week)
+- **Sample:** P0459 ($927M opening) · P0260 (biggest combined weekend) · P0154 ($350M opening) · P0168 (hits fund smaller films)
 - **Not BIZ:** box office used as evidence in a culture-war argument → CULT (P0386). Records used to sell a service → irrelevant (P0088).
 - **Edge case:** P0154 praises Holland's run, but its point is the opening number, so it's BIZ. A fan wishing the studio would make different films is FANDOM (P0029); analysis of studio strategy is BIZ.
 
@@ -65,7 +65,8 @@ Grosses, budgets, opening performance, censorship or distribution, marketing, st
 
 ticket availability, theatre attendance, screen specs, film craft, visuals, cinematpggraphy, editting, sound, music, effects, action, runtime, and design, . **Includes showtimes, screen swaps, seats, feel in premium film format (IMAX or 4DX), and plans or struggles to see the film.** 
 
-- **Not THEATER:** "Looks like a real movie" inside a verdict → REACT (P0043).
+- **Not THEATER:** "Looks like a real movie" inside a verdict → REACT (P0043).\
+- **Sample:** P0303 (theatre swapping IMAX Odyssey for Spider-Man) · P0422 (front-row seat) · P0446 (fitting the film into a busy week)
 - **Edge case:** pacing is NAR (structure), but editing that makes scenes feel rushed or chopy is THEATER. Code by whether the post talks about the story or filmmaking.
 
 ### NAR: Narrative, themes, and adaptation
