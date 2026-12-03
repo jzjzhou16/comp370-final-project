@@ -51,7 +51,7 @@ A broad rating, general praise or criticism, or a recommendation, with no more s
 - **Sample:** P0037 "Just saw Brand New Day. Absolutely loved it!!" · P0431 "Best spider man movie. Hands down." · P0206 "doesn't top No Way Home for me" · P0043 (pacing, look and Tom Holland in one line)
 - **Not REACT:** posts about the franchise itself (where it should go, what it should make next) → FANDOM (P0029). One aspect developed in detail → that aspect's code.
 - **Edge case:** comparing this film with earlier entries is REACT when the comparison ends in a verdict on this film (P0206, "doesn't top No Way Home for me… I liked it").
-- **Edge case:** "saw it in IMAX, loved it" is REACT. It becomes CRAFT only if the post says something about the format itself.
+- **Edge case:** "saw it in IMAX, loved it" is REACT. It becomes THEATER only if the post says something about the format itself.
 
 ### BIZ: Box office, and exhibition
 
