@@ -219,7 +219,7 @@ The selected posts are humorous, often absurdist takes on the Spider-Man: Brand 
 
 
 
-## Human and computer interpretations of real posts
+## Human and LLM interpretations of real posts
 Human and DeepSeek sometimes assign different categories because they interpret a post’s main purpose differently. The examples below show disagreements alongside the original post text and both labels.
 
 ### P0043 — human REACT / DeepSeek THEATER
