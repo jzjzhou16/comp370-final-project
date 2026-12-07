@@ -35,7 +35,6 @@
 
 \title{What Bluesky Said about Spider-Man: Brand New Day in Its Release Week}
 \author{
-
     Sophia Casalme, Tarek Kawar, Ashley Zheng, Jason Zhou
 }
 \affiliations{
@@ -229,21 +228,26 @@ Our aim was to understand how much attention \textit{Spider-Man: Brand New Day} 
 
 Normalizing by box office sharpens the pattern. BND and \textit{Moana} generated almost the same number of posts per million dollars of opening revenue (14.4 and 13.9, respectively), whereas \textit{The Odyssey} generated 88.3 (Table~\ref{tab:boxoffice}). That a franchise sequel and a family remake landed on nearly the same rate suggests that BND's volume was roughly in line with its box office, and that the outlier is \textit{The Odyssey}, at about six times that rate. Raw volume is therefore a poor measure for comparing films: it can rank them, but only against a benchmark such as box office can we tell which film is the outlier.
 
+
 \begin{table}[tb]
 \centering
 \small
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Film & Opening (worldwide) & Coverage & Posts per \$1M \\
+ & & \multicolumn{2}{c}{Opening (\$M)} & \multicolumn{2}{c}{Posts per \$1M} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Film & Coverage & World & Dom. & World & Dom. \\
 \midrule
-The Odyssey & \$264.1M & 23,316 & 88.3 \\
-BND & \$927M & 13,394 & 14.4 \\
-Moana & \$95M & 1,321 & 13.9 \\
+Odyssey & 23,316 & 264.1 & 124.5 & 88.3 & 187.3 \\
+BND & 13,394 & 927.0 & 360.0 & 14.4 & 37.2 \\
+Moana & 1,321 & 95.0 & 43.1 & 13.9 & 30.6 \\
 \bottomrule
 \end{tabular}
-\caption{Coverage relative to worldwide opening-weekend box office.}
+\caption{Coverage relative to worldwide and domestic (U.S. and Canada) three-day opening-weekend box office. Domestic figures from \citet{abc2026spiderman}, \citet{ap2026odyssey}, and \citet{numbers2026moana}.}
 \label{tab:boxoffice}
 \end{table}
+
+Because our posts are English-language and around half of Bluesky's user base web traffic comes from the United States and Canada \cite{socialpilot2026}, we repeated the normalization using domestic opening-weekend grosses. The pattern holds: BND and \textit{Moana} again generated similar numbers of posts per million dollars (37.2 and 30.6), while \textit{The Odyssey} generated 187.3, about five times BND's rate (Table~\ref{tab:boxoffice}). One limitation remains: both normalizations pair seven days of posts with three-day opening-weekend grosses, so a film that earned a larger share of its first-week revenue over the opening weekend would appear to generate fewer posts per dollar. 
 
 \paragraph{Platform volume reflects who is on the platform.} The question then becomes why \textit{The Odyssey} drew far more conversation on Bluesky than its box office would predict, rather than why BND was under-discussed. One plausible explanation is that Bluesky conversation and box-office revenue reflect partially different audiences. Box-office revenue captures ticket purchases by the general moviegoing public, whereas our data capture only users who chose to discuss these films on Bluesky. This distinction matters because Bluesky does not necessarily represent the broader public: in 2026, only 1\% of American adults regularly got news on Bluesky, the lowest share of any platform measured \cite{pew2026news}.
 
@@ -267,7 +271,7 @@ One possible explanation is the interconnected nature of the MCU, where establis
 
 \subsection{Conclusion}
 
-Our findings answer both research questions. BND received the second-highest Bluesky coverage of the three films, but its discussion volume was broadly in line with its box-office performance; suggesting \textit{The Odyssey} was the outlier. BND posts focused on moviegoing, the box office, and the wider franchise, with little literary or cultural commentary, which is what we would expect for a film with no special pull among the groups common on Bluesky. The coverage pattern was unchanged when we exluded posts of 10 or fewer words, and the topic shares rest on 500 posts coded with good agreement. Two caveats limit these conclusions: relevance was only verified for BND, so the other films' counts may include more off-topic posts, and the audience explanation for \textit{The Odyssey}'s volume relies on outside research rather than our own data. Ultimately, post volume shows how much a platform's users engaged with a film and topics show how they engaged, but neither alone measures popularity.
+Our findings answer both research questions. BND received the second-highest Bluesky coverage of the three films, but relative to its box office its volume was in line with \textit{Moana}'s, suggesting that \textit{The Odyssey}, not BND, was the outlier; this ranking was unchanged when we excluded posts of 10 or fewer words. Based on 500 posts coded with good agreement, BND discussion focused on moviegoing, the box office, and the wider franchise, with little literary or cultural commentary. Taken together with \textit{The Odyssey}'s outsized volume, this pattern is consistent with Bluesky's user base favoring literary and auteur-driven films, an interpretation our data suggest but cannot establish, since we did not observe posters' backgrounds. These conclusions have limits: relevance was verified only for BND, so the other films' counts may include more or less off-topic posts, and the box-office comparison pairs seven days of posts with three-day opening grosses, although the ranking held with both worldwide and domestic figures. Ultimately, post volume shows how much a platform's users engaged with a film and topics show how they engaged, but neither alone can measure popularity.
 
 % ===================================================================
 \section{Group Member Contributions}
